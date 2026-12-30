@@ -3,9 +3,11 @@ from datetime import datetime
 import feedparser
 from PythonProject3.Source.srcs import hacking_rss_list
 from PythonProject3.Helpers.Discord import try_send
+from PythonProject3.Helpers.utils import resolve_output_path
 
 
 def get_existing_entries(filename='news.txt'):
+    filename = resolve_output_path(filename)
     existing_entries = set()
     try:
         with open(filename, 'r', encoding='utf-8') as file:
@@ -40,6 +42,7 @@ class NewsFeed:
             ]
 
     def save_to_file(self, filename='news.txt', webhook=None):
+        filename = resolve_output_path(filename)
         current_date = datetime.now().date()
         seen_entries = get_existing_entries(filename)
         sent_count = 0
@@ -70,5 +73,6 @@ class NewsFeed:
 
 # Clear the file
 def clear_file(filename='news.txt'):
+    filename = resolve_output_path(filename)
     with open(filename, 'w', encoding='utf-8') as file:
         file.write('')

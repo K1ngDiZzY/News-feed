@@ -5,7 +5,7 @@ from datetime import datetime
 from bs4 import BeautifulSoup
 
 from PythonProject3.Helpers.Discord import try_send
-from PythonProject3.Helpers.utils import get_existing_entries
+from PythonProject3.Helpers.utils import get_existing_entries, resolve_output_path
 from PythonProject3.Source.srcs import game_news_list
 
 
@@ -52,6 +52,7 @@ class LeagueNews:
         return articles
 
     def save_to_file(self, filename='league_news.txt', webhook=None):
+        filename = resolve_output_path(filename)
         current_date = datetime.now().date()
         seen_entries = get_existing_entries(filename)
         sent_count = 0

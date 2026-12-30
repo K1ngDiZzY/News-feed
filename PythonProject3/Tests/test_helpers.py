@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 from types import SimpleNamespace
+from pathlib import Path
 
 from PythonProject3.Helpers.Discord import send_to_discord, try_send
-from PythonProject3.Helpers.utils import get_existing_entries
+from PythonProject3.Helpers.utils import get_existing_entries, resolve_output_path
 
 
 def test_get_existing_entries_returns_only_link_lines(tmp_path):
@@ -26,6 +27,14 @@ def test_get_existing_entries_returns_only_link_lines(tmp_path):
 def test_get_existing_entries_missing_file_returns_empty_set(tmp_path):
     missing = tmp_path / "missing.txt"
     assert get_existing_entries(str(missing)) == set()
+
+
+def test_resolve_output_path_is_stable_for_relative_paths(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    resolved = Path(resolve_output_path("apex_news.txt"))
+
+    assert resolved.is_absolute()
+    assert resolved.as_posix().endswith("PythonProject3/apex_news.txt")
 
 
 def test_send_to_discord_returns_true_on_204(monkeypatch):
